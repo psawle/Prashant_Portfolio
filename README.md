@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prashant Sawle - Premium 2026 Portfolio
 
-## Getting Started
+Modern, production-ready portfolio built with Next.js App Router + TypeScript, premium animation stack, and an Express + MongoDB backend for contact/newsletter management.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Frontend: Next.js, React, TypeScript, Tailwind CSS, Framer Motion, GSAP, shadcn-style UI components
+- Backend: Node.js, Express, MongoDB, Zod
+- Deployment: Vercel (frontend), Render/Railway (backend)
+
+## Features
+
+- Dark-first premium design with gradients, glass cards, and responsive layout
+- Hero, about, experience timeline, project case studies, skills, trust, and contact sections
+- Contact form integration via backend API
+- Newsletter signup endpoint
+- Optional admin APIs (token-protected) for lead management
+- SEO metadata + OpenGraph + JSON-LD
+- Accessibility-focused semantic structure and keyboard-friendly controls
+
+## Folder Structure
+
+```text
+/src/app
+/src/components
+/src/lib
+/src/hooks
+/src/styles
+/public
+/server
+/models
+/controllers
+/routes
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Frontend (`.env.local`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
 
-## Learn More
+Backend (`server/.env`):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+NODE_ENV=development
+PORT=4000
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/
+CORS_ORIGIN=http://localhost:3000
+ADMIN_TOKEN=change-me
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Install root dependencies:
 
-## Deploy on Vercel
+```bash
+npm install
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. Install backend dependencies:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cd server && npm install
+```
+
+3. Create env files:
+
+- Copy `.env.example` -> `.env.local`
+- Copy `server/.env.example` -> `server/.env`
+
+4. Run frontend + backend together:
+
+```bash
+npm run dev:full
+```
+
+Frontend: `http://localhost:3000`  
+Backend: `http://localhost:4000`
+
+## API Endpoints
+
+- `POST /api/contact` - Save contact lead
+- `POST /api/subscribe` - Save newsletter subscriber
+- `GET /api/admin/contacts` - List leads (requires `x-admin-token`)
+- `PATCH /api/admin/contacts/:id/read` - Mark lead read/unread
+- `DELETE /api/admin/contacts/:id` - Delete lead
+- `GET /api/health` - Health check
+
+## Deployment
+
+### Frontend (Vercel)
+
+1. Import repository into Vercel.
+2. Set environment variable:
+   - `NEXT_PUBLIC_API_URL=https://<your-backend-domain>`
+3. Deploy.
+
+### Backend (Render or Railway)
+
+1. Create a new service from `server/`.
+2. Build command: `npm run build`
+3. Start command: `npm run start`
+4. Add environment variables from `server/.env.example`.
+5. Whitelist frontend domain in `CORS_ORIGIN`.
+
+## Notes
+
+- Replace `public/resume/prashant-sawle-resume.pdf` with your final resume file.
+- Update project links (Live Demo / Case Study / GitHub) in `src/components/portfolio-page.tsx`.
